@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Architectural light canvas & elevated surfaces */
+  --color-canvas: #f2f4f3;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eff2f0;
+  --color-line: #e1e5e3;
+  --color-line-strong: #c8cfcb;
+
+  /* Deep slate-charcoal typography */
+  --color-ink: #0f1614;
+  --color-ink-secondary: #3f4b47;
+  --color-ink-muted: #62706b;
+
+  /* Obsidian chrome & treasury hero */
+  --color-obsidian: #0b1311;
+  --color-obsidian-elevated: #121f1c;
+  --color-obsidian-line: #1f312c;
+
+  /* Signature institutional emerald */
+  --color-pine: #0b5d44;
+  --color-pine-hover: #084835;
+  --color-pine-soft: #e6f2ed;
+  --color-emerald-bright: #34d399;
+
+  /* Complementary financial hues */
+  --color-esfca: #164e73;
+  --color-esfca-soft: #e6f0f7;
+  --color-amber-ink: #a15207;
+  --color-amber-soft: #fef3dc;
+  --color-danger: #a61b1b;
+  --color-danger-soft: #fde8e8;
+
+  /* Tactile subtle elevation shadows */
+  --shadow-card: 0 1px 2px rgba(11, 19, 17, 0.04), 0 8px 24px -12px rgba(11, 19, 17, 0.08);
+  --shadow-card-hover: 0 2px 6px rgba(11, 19, 17, 0.06), 0 14px 32px -12px rgba(11, 19, 17, 0.12);
+  --shadow-hero: 0 18px 42px -18px rgba(7, 25, 21, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.treasury-surface {
+  background: radial-gradient(120% 130% at 92% 10%, rgba(16, 128, 92, 0.42) 0%, rgba(10, 44, 34, 0) 56%),
+    linear-gradient(135deg, #071411 0%, #0b241d 55%, #0e3328 100%);
+  box-shadow: var(--shadow-hero);
+}
+
+.obsidian-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card-elevated {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-elevated-interactive:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flow-stream {
+  stroke-dasharray: 6 8;
+  animation: flowDash 2.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-stream {
+    animation: none;
+  }
+}
+
+/* Precision financial range slider */
+input[type="range"].ledger-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-line);
+  outline: none;
+}
+
+input[type="range"].ledger-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-pine);
+  box-shadow: 0 2px 6px rgba(11, 19, 17, 0.16);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].ledger-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].ledger-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-pine);
+  box-shadow: 0 2px 6px rgba(11, 19, 17, 0.16);
+  cursor: pointer;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

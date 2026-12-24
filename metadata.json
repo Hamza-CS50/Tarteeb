@@ -1,0 +1,6 @@
+{
+  "name": "Tarteeb",
+  "description": "Non-custodial USD cash-flow splitting, Raast family disbursements, and PSEB tax ledger for software developers in Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
